@@ -14,10 +14,10 @@
         <div class="mb-16">
             <h2 class="mt-16 mb-5 text-3xl text-yellow-500 font-bold">Featured Posts</h2>
             <div class="w-full">
-                <div class="grid grid-cols-3 gap-10 w-full">
+                <div class="grid grid-cols-3 gap-16 w-full">
                     @if (isset($featuredPosts) && $featuredPosts->isNotEmpty())
                         @foreach ($featuredPosts as $post)
-                            <x-posts.post-card :post="$post" class="md:col-span-1 col-span-3"/>
+                            <x-posts.post-card :post="$post" class="p-4 md:col-span-1 col-span-3"/>
                         @endforeach
                     @else
                         <p class="text-gray-500">No featured posts available at the moment.</p>
@@ -35,14 +35,14 @@
             <div class="grid grid-cols-3 gap-10 w-full">
                 @if (isset($latestPosts) && $latestPosts->isNotEmpty())
                     @foreach ($latestPosts as $post)
-                        <x-posts.post-card :post="$post" class="md:col-span-1 col-span-3"/>
+                        <x-posts.post-card :post="$post" class="p-4 md:col-span-1 col-span-3"/>
                     @endforeach
                 @else
                     <p class="text-gray-500">No featured posts available at the moment.</p>
                 @endif
             </div>
         </div>
-        <a class="mt-10 block text-center text-lg text-yellow-500 font-semibold" href="http://127.0.0.1:8000/blog">More
+        <a class="mt-10 block text-center text-lg text-yellow-500 font-semibold" href="http://127.0.0.1:8000/matapelajaran">More
             Posts</a>
     </div>
 </x-app-layout>

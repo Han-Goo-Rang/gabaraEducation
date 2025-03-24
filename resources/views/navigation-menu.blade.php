@@ -1,5 +1,5 @@
 <!-- resources/views/livewire/navigation-menu.blade.php -->
-<nav class="flex items-center justify-between py-3 px-6 border-b border-gray-100 sticky top-0 z-50"" wire:ignore>
+<nav class="flex items-center justify-between py-3 px-6 border-b border-gray-100 sticky top-0 z-50">
     <!-- Hamburger + Logo -->
     <div class="flex items-center">
         <button id="hamburger-btn" class="block md:hidden focus:outline-none" aria-label="Toggle navigation">
@@ -28,7 +28,7 @@
             {{ __('Program Komunitas') }}
         </x-nav-link>
         <x-nav-link href="{{ route('news.index') }}" :active="request()->routeIs('news.index')" class="text-lg font-semibold">
-            {{ __('berita') }}
+            {{ __('Berita') }}
         </x-nav-link>
         <x-nav-link href="{{ route('testimoni') }}" :active="request()->routeIs('testimoni')" class="text-lg font-semibold">
             {{ __('Testimoni') }}
