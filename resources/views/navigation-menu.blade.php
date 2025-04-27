@@ -13,7 +13,7 @@
     </div>
 
     <!-- Main Navigation -->
-    <div id="nav-menu"
+    <div id="nav-menu "
         class="hidden md:flex items-center space-x-6 flex-col md:flex-row md:space-y-0 space-y-4 absolute md:static top-16 left-0 w-full md:w-auto md:bg-transparent p-6 md:p-0 z-50 shadow-md md:shadow-none">
         <x-nav-link href="{{ route('home') }}" :active="request()->routeIs('home')" class="text-lg font-semibold">
             {{ __('Home') }}
