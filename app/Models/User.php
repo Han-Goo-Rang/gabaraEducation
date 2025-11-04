@@ -31,6 +31,8 @@ class User extends Authenticatable implements FilamentUser
 
     const ROLE_DEFAULT = self::ROLE_USER;
 
+
+
     public function canAccessPanel(Panel $panel): bool
     {
         return  $this->can('view-admin', User::class);
