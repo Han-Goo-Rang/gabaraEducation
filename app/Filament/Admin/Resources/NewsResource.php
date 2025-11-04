@@ -21,6 +21,7 @@ use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\CheckboxColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Forms\Components\Hidden;
 
 class NewsResource extends Resource
 {
@@ -29,35 +30,40 @@ class NewsResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-newspaper';
 
     public static function form(Form $form): Form
-    {
-        return $form->schema([
-            Section::make('Main content')
-                ->schema([
-                    TextInput::make('title')
-                            ->live(onBlur: true)
-                            ->debounce(500)
-                            ->required()->minLength(1)->maxLength(150)
-                            ->afterStateUpdated(function (string $operation, $state, Forms\Set $set) {
-                                if ($operation === 'edit') {
-                                    return;
-                                }
+{
+    return $form->schema([
+        Section::make('Main content')
+            ->schema([
+                Hidden::make('user_id')
+                    ->default(fn () => auth()->id())
+                    ->required(),
 
-                                $set('slug', Str::slug($state));
-                            }),
-                        TextInput::make('slug')->required()->minLength(1)->unique(ignoreRecord: true)->maxLength(150),
-                    RichEditor::make('body')->required()->fileAttachmentsDirectory('News/images')->columnSpanFull(),
-                ])
-                ->columns(2),
-            Section::make('Meta')->schema([
-                FileUpload::make('image')
-                    ->image()
-                    ->directory('News/thumbnails')
-                    ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/jpg']),
-                DateTimePicker::make('published_at')->nullable(),
-                Select::make('author')->relationship('author', 'name')->searchable()->required()->default(auth()->id()),
-            ]),
-        ]);
-    }
+                TextInput::make('title')
+                        ->live(onBlur: true)
+                        ->debounce(500)
+                        ->required()->minLength(1)->maxLength(150)
+                        ->afterStateUpdated(function (string $operation, $state, Forms\Set $set) {
+                            if ($operation === 'edit') {
+                                return;
+                            }
+
+                            $set('slug', Str::slug($state));
+                        }),
+                TextInput::make('slug')->required()->minLength(1)->unique(ignoreRecord: true)->maxLength(150),
+                RichEditor::make('body')->required()->fileAttachmentsDirectory('News/images')->columnSpanFull(),
+            ])
+            ->columns(2),
+
+        Section::make('Meta')->schema([
+            FileUpload::make('image')
+                ->image()
+                ->directory('News/thumbnails')
+                ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/jpg']),
+            DateTimePicker::make('published_at')->nullable(),
+        ]),
+    ]);
+}
+
 
     public static function table(Table $table): Table
     {
@@ -81,4 +87,6 @@ class NewsResource extends Resource
     {
         return parent::getEloquentQuery()->withoutGlobalScopes([SoftDeletingScope::class]);
     }
+
+
 }

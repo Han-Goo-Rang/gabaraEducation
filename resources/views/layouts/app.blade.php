@@ -17,26 +17,24 @@
 
         <!-- Styles -->
         @livewireStyles
-
-        <script src="{{ mix('js/navigation.js') }}" defer></script>
-
-
     </head>
-    <body class="font-sans antialiased">
-        <x-banner />
+    <body class="flex flex-col min-h-screen font-sans antialiased bg-white">
 
-        @include('layouts.partials.header')
+    <x-banner />
+    @include('layouts.partials.header')
 
-        @yield('hero')
+    @yield('hero')
 
-            <main class="container mx-auto px-auto flex flex-grow">
-                {{$slot}}
-            </main>
+    <div class="flex-1">
+        <main class="container px-4 py-6 mx-auto">
+            {{ $slot }}
+        </main>
+    </div>
 
-        @include('layouts.partials.footer')
+    @include('layouts.partials.footer')
 
-        @stack('modals')
+    @stack('modals')
+    @livewireScripts
+</body>
 
-        @livewireScripts
-    </body>
 </html>

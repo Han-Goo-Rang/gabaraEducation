@@ -1,8 +1,8 @@
-<div class=" px-3 lg:px-7 py-6">
-    <div class="flex justify-between items-center border-b border-gray-100">
+<div class="px-3 py-6  lg:px-7">
+    <div class="flex items-center justify-between border-b border-gray-100">
         <div class="text-gray-600">
             @if ($this->activeCategory || $search)
-                <button class="gray-500 text-xs mr-3" wire:click="clearFilters()">X</button>
+                <button class="mr-3 text-xs gray-500" wire:click="clearFilters()">X</button>
             @endif
             @if ($this->activeCategory)
                 <x-badge wire:navigate href="{{ route('posts.index', ['category' =>$this->activeCategory->slug]) }}"
@@ -33,6 +33,4 @@
         {{ $this->posts->onEachSide(1)->links() }}
     </div>
 </div>
-
-<script src="{{ asset('resources/js/navigation.js') }}"></script>
 

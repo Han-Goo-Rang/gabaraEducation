@@ -3,6 +3,8 @@
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\QoisController;
+use App\Http\Controllers\QuestionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +23,12 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/matapelajaran', [PostController::class, 'index'])->name('posts.index');
 
 Route::get('/matapelajaran/{post:slug}', [PostController::class, 'show'])->name('posts.show');
+
+// Route::get('/qoisses', [QoisController::class, 'index'])->name('qoisses.index');
+
+// Route::get('/qoisses/{id}', [QoisController::class, 'show'])->name('qoisses.show');
+
+// Route::post('/questions/store', [QuestionController::class, 'store'])->name('questions.store');
 
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
 
